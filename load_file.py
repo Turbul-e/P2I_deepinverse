@@ -130,7 +130,7 @@ def load_file(path: str | Path) -> np.ndarray:
     if suffix in _NIFTI_SUFFIXES:
         return _load_nifti(path)
 
-    #  NumPy (legacy support)
+    #  NumPy
     if suffix == ".npy":
         return np.load(path).astype(np.float32)
 
