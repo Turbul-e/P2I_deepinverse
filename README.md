@@ -123,8 +123,6 @@ Les tests couvrent les aspects suivants :
 - **Gestion des erreurs** — `FileNotFoundError` sur chemin inexistant, `ValueError` sur extension non reconnue, `ImportError` explicite lorsque nibabel est absent (simulé via `monkeypatch` sur le flag `_HAS_NIBABEL`).
 - **Logique de `view_napari`** — napari est entièrement remplacé par un `MagicMock` injecté dans `sys.modules` au moment de l'import, ce qui permet de tester toute la logique de la fonction (création du viewer, appels à `add_image`, activation de la grille, appel à `napari.run()`) sans ouvrir aucune fenêtre graphique. Sont vérifiés : le nombre d'appels à `add_image`, les arguments `scale` et `translate`, la normalisation des données dans `[0, 1]`, et la levée des exceptions attendues (0 ou 7+ volumes, `factors` de longueur incorrecte).
 
-=> Bullet point de tout ce qui est testé (les grandes lignes, sans entrer dans le détail du code. Donner par exemple des explications du mockup napari, test des différents formats, ...)
-
 ## Note sur les commentaires
  
 Les fichiers de ce dépôt contiennent des commentaires détaillés en français, destinés à faciliter la lecture par le jury de l'ENSC. Ces commentaires seront retirés lors de la pull request vers DeepInverse, à l'exception de la docstring de `view_napari` — rédigée en anglais dans le style Sphinx/NumPy de la bibliothèque — qui constituera la [documentation officielle de la fonction](https://deepinv.github.io/deepinv/api/deepinv.utils.html) sur le site de DeepInverse.
