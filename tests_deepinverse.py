@@ -11,7 +11,7 @@ Ce fichier teste deux fonctions :
 Note sur le mock napari
 -----------------------
 view_napari() ouvre une fenêtre GUI : on remplace napari par un MagicMock
-pour tester la logique sans jamais ouvrir d'affichage.
+pour tester la logique sans ouvrir d'affichage.
 """
 
 from pathlib import Path
